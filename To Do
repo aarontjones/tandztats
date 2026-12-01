@@ -1,18 +1,7 @@
-USE GITHUB SECRETS TO PROTECT API KEY - CALL IT FROM genGallery.js to protect API key!!!!!!!!!
+1) Make separate healed section w/ healed images that he sent over
 
------------------IMPORTANT WORKFLOW FOR GALLERY API CALL
-genGallery.js generates gallery.json
-->
-main.ts uses gallery.json to load in all images into link
+2) rewrite featured tattoos to be max of 5 / 7 instead of 3 for more variation.
 
-WHEN API KEY GET:
+3) rewrite aftercare section to be less wordy - keep links and shit
 
-Replace all placeholders w/ functionalities.
-
-1) Rewrite genGallery.js to implement instagram api. Things needed - Link to post, Description, Like amount, unique ID and sorting by post date (Newest at top left, oldest at bottom right)
-
-2) Write js script that for every 3 days, it chooses new images from the json file for the featured work (IF IT CHOOSES A GALLERY STYLE POST - CHOOSE RANDOM POST) - pretty simple - as well as github action to do so
-
-
-
-
+4) add image

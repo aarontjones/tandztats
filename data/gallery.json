@@ -6,7 +6,7 @@
         "blurb": "Hand & Machine Poke Designs",
         "imageFilenames": ["1000003029.jpg", "1000003030.jpg"],
         "overallDescription": "For this flash I used an automated pen made from one of my tattoo machines and a regular non-motorised pen for the smaller pieces you see.",
-        "description": ["The smaller designs will vary; some will be done with a machine, depending on whether they are blacked out or require whip shading. Some will be hand-poked, such as the horse and bull, to name some examples. These bigger designs will all be done using a machine."]
+        "description": ["The smaller designs will vary; some will be done with a machine, depending on whether they are blacked out or require whip shading. Some will be hand-poked, such as the horse and bull, to name some examples.", "These bigger designs will all be done using a machine."]
     },
     {
         "id": 2,
@@ -49,6 +49,22 @@
         "imageFilenames": ["1.jpg", "2.jpg"],
         "overallDescription": "A small set of flash, showing progression shaping my flash tattoos to work with the body",
         "description": ["Tiger, Dragon, Sacred Heart and Bird", "Rams skull with scorpion crawling"]
+    },
+    {
+        "id": 7,
+        "date": "21/9/2026",
+        "blurb": "Biro Flash",
+        "imageFilenames": ["1.jpg", "2.jpg", "3.jpg"],
+        "overallDescription": "Short collection of flash designed with a Biro pen.",
+        "description": ["An eagle, Dragonfly and Dagger", "Rose, Spiderweb and Bird", "Sacred Heart, Thistle, Scorpion and a portrait of a woman."]
+    },
+    {
+        "id": 8,
+        "date": "04/11/2026",
+        "blurb": "Pencil flash with pen stick and hand-poked designs",
+        "imageFilenames": ["1.jpg", "2.jpg", "3.jpg"],
+        "overallDescription": "Collection of flashes designed with pencil",
+        "description": ["Woman with crown of thorns, Snake-wrapped Sacred Heart, Butterfly and hand-poked designs.", "Seraphim, Rose-wrapped dagger and more hand-poked designs", "Panther, Nail with thorns, Grim Reaper alongside hand-poked designs."]
     }
   ]
 }
