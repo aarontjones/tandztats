@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+        "id": 1,
+        "date": "19/5/2026",
+        "blurb": "Hand & Machine Poke Designs",
+        "imageFilenames": ["1000003029.jpg", "1000003030.jpg"],
+        "overallDescription": "For this flash I used an automated pen made from one of my tattoo machines and a regular non-motorised pen for the smaller pieces you see.",
+        "description": ["The smaller designs will vary; some will be done with a machine, depending on whether they are blacked out or require whip shading. Some will be hand-poked, such as the horse and bull, to name some examples. These bigger designs will all be done using a machine."]
+    },
+    {
+        "id": 2,
+        "date": "20/6/2025",
+        "blurb": "Initial Tattoo Pencil Designs",
+        "imageFilenames": ["1.jpg", "2.jpg", "3.jpg", "4.jpg" ,"5.jpg"],
+        "overallDescription": "Some of my first designs, all done with pencil. Would love to do these!",
+        "description": ["Spartan, Insect and knife-thing", "Dragon", "Eagle, Flower and Buffalo", "Vase of Flowers", "Vase of Flowers, Vase with a snake and Samurai"]
+    },
+    {
+        "id": 3,
+        "date": "20/6/2025",
+        "blurb": "First Flash Page",
+        "imageFilenames": ["1.jpg"],
+        "overallDescription": "Another early set of flash, my first time utilising a whole page for designs",
+        "description": ["Check out these on the Insta!"] 
+
+
+    },
+    {
+        "id": 4,
+        "date": "09/9/2025",
+        "blurb": "Knife Flashes",
+        "imageFilenames": ["1.jpg"],
+        "overallDescription": "Knife Flash, experimenting wrapping objects around one another.",
+        "description": ["Top to Bottom: Rose wrapped knife, Snake wrapped knife, Scorpion wrapped knife"]
+    },
+    {
+        "id": 5,
+        "date": "17/10/2025",
+        "blurb": "Bigger Flash Page",
+        "imageFilenames": ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
+        "overallDescription": "Loads of designs here, one of my bigger flash posts.",
+        "description": ["Heron, Flower and Rose", "Eagle scooping up a snake and sacred heart", "Horse Head and Flower decorated vase", "Water Buffalo Head"]
+    },
+    {
+        "id": 6,
+        "date": "24/11/2025",
+        "blurb": "Short Shaped Flashes",
+        "imageFilenames": ["1.jpg", "2.jpg"],
+        "overallDescription": "A small set of flash, showing progression shaping my flash tattoos to work with the body",
+        "description": ["Tiger, Dragon, Sacred Heart and Bird", "Rams skull with scorpion crawling"]
+    }
+  ]
+}

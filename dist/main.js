@@ -10,6 +10,17 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 const app = document.getElementById("app"); // Start app
 if (!app)
     throw new Error("App container not found");
+// Admin check
+let isAdmin = sessionStorage.getItem("isAdmin") === "true";
+function setAdmin(value) {
+    isAdmin = value;
+    if (value) {
+        sessionStorage.setItem("isAdmin", "true");
+    }
+    else {
+        sessionStorage.removeItem("isAdmin");
+    }
+}
 const container = document.createElement("div");
 container.className = "container";
 // Main Container
@@ -242,8 +253,20 @@ function homePage() {
         return homeWrapper;
     });
 }
-function createBlogEntry(id, date, blurb, imageFilenames, overallDescription, description) {
-    return { id, date, blurb, imageFilenames, overallDescription, description };
+let blogEntries = [];
+function loadBlogEntries() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            // Cache bust
+            const res = yield fetch(`./data/gallery.json?t=${Date.now()}`);
+            const data = yield res.json();
+            blogEntries = data.entries;
+        }
+        catch (_a) {
+            console.error("Could not load gallery.json");
+        }
+        return blogEntries;
+    });
 }
 function parseBlogDate(dateStr) {
     const [day, month, year] = dateStr.split("/").map(Number);
@@ -291,37 +314,31 @@ function buildMasonryCard(entry) {
     card.appendChild(imgGrid);
     return card;
 }
-const blogEntries = [
-    // Format - ID, Date, Blurb, Image(s), Description, Description of images in Array
-    createBlogEntry(1, "19/5/2026", "Hand & Machine Poke Designs", ["1000003029.jpg", "1000003030.jpg"], "For this flash I used an automated pen made from one of my tattoo machines and a regular non-motorised pen for the smaller pieces you see.", ["The smaller designs will vary; some will be done with a machine, depending on whether they are blacked out or require whip shading. Some will be hand-poked, such as the horse and bull, to name some examples.", "These bigger designs will all be done using a machine."]),
-    createBlogEntry(2, "01/5/2025", "Initial Tattoo Pencil Designs", ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "Some of my first designs, all done with pencil. Would love to do these!", ["Spartan, Insect and knife-thing", "Dragon", "Eagle, Flower and Buffalo", "Vase of Flowers", "Vase of Flowers, Vase with a snake and Samurai"]),
-    createBlogEntry(3, "20/6/2025", "First Flash Page", ["1.jpg"], "Another early set of flash, my first time utilising a whole page for designs", ["Check out these on the Insta!"]),
-    createBlogEntry(4, "09/9/2025", "Knife Flashes", ["1.jpg"], "Knife Flash, experimenting wrapping objects around one another.", ["Top to Bottom: Rose wrapped knife, Snake wrapped knife, Scorpion wrapped knife"]),
-    createBlogEntry(5, "17/10/2025", "Bigger Flash Page", ["1.jpg", "2.jpg", "3.jpg", "4.jpg"], "Loads of designs here, one of my bigger flash posts.", ["Heron, Flower and Rose", "Eagle scooping up a snake and sacred heart", "Horse Head and Flowere decorated vase", "Water Buffalo Head"]),
-    createBlogEntry(6, "24/11/2025", "Short Shaped Flashes", ["1.jpg", "2.jpg"], "A small set of flash, showing progression shaping my flash tattoos to work with the body", ["Tiger, Dragon, Sacred Heart and Bird", "Rams skull with scorpion crawling"])
-];
 // Gallery
 function galleryPage() {
-    const galleryContainer = document.createElement("div");
-    galleryContainer.className = "gallery-container";
-    const galleryTitle = document.createElement("h2");
-    galleryTitle.className = "page-title";
-    galleryTitle.innerText = "Gallery";
-    const subtext = document.createElement("p");
-    subtext.className = "subtext";
-    subtext.innerText = "Here is a collection of my flashes. Tap on any of them to get a closer look, press and hold on an image to zoom in and get a closer look! If you like any of these, reach out to me on Instagram to enquire and book in!";
-    galleryContainer.appendChild(galleryTitle);
-    galleryContainer.appendChild(subtext);
-    // Optional Masonry-style
-    const masonry = document.createElement("div");
-    masonry.className = "masonry-grid";
-    // sort newest first
-    const sorted = [...blogEntries].sort((a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime());
-    sorted.forEach((entry) => {
-        masonry.appendChild(buildMasonryCard(entry));
+    return __awaiter(this, void 0, void 0, function* () {
+        yield loadBlogEntries();
+        const galleryContainer = document.createElement("div");
+        galleryContainer.className = "gallery-container";
+        const galleryTitle = document.createElement("h2");
+        galleryTitle.className = "page-title";
+        galleryTitle.innerText = "Gallery";
+        const subtext = document.createElement("p");
+        subtext.className = "subtext";
+        subtext.innerText = "Here is a collection of my flashes. Tap on any of them to get a closer look, press and hold on an image to zoom in and get a closer look! If you like any of these, reach out to me on Instagram to enquire and book in!";
+        galleryContainer.appendChild(galleryTitle);
+        galleryContainer.appendChild(subtext);
+        // Optional Masonry-style
+        const masonry = document.createElement("div");
+        masonry.className = "masonry-grid";
+        // sort newest first
+        const sorted = [...blogEntries].sort((a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime());
+        sorted.forEach((entry) => {
+            masonry.appendChild(buildMasonryCard(entry));
+        });
+        galleryContainer.appendChild(masonry);
+        return galleryContainer;
     });
-    galleryContainer.appendChild(masonry);
-    return galleryContainer;
 }
 // Aftercare
 function aftercarePage() {
@@ -428,6 +445,223 @@ function aftercarePage() {
     aftercareContainer.appendChild(printPage); // Print Symbol
     return aftercareContainer;
 }
+// Login page
+function loginPage() {
+    const wrapper = document.createElement("div");
+    wrapper.className = "login-wrapper";
+    const title = document.createElement("h2");
+    title.className = "login-title";
+    title.innerText = "Admin";
+    const form = document.createElement("div");
+    form.className = "login-form";
+    const input = document.createElement("input");
+    input.type = "password";
+    input.className = "login-input";
+    input.placeholder = "password";
+    input.autocomplete = "current-password";
+    const error = document.createElement("p");
+    error.className = "login-error";
+    error.innerText = "incorrect password";
+    error.style.display = "none";
+    const submit = document.createElement("button");
+    submit.className = "login-submit";
+    submit.innerText = "enter";
+    function attempt() {
+        const password = window.__ADMIN_PASSWORD__;
+        if (input.value === password) {
+            setAdmin(true);
+            error.style.display = "none";
+            window.history.pushState({}, "", "#/admin"); // Directs to admin
+            renderPage();
+        }
+        else {
+            error.style.display = "block";
+            input.value = "";
+            input.focus();
+        }
+    }
+    submit.addEventListener("click", attempt);
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter")
+            attempt();
+    });
+    form.appendChild(input);
+    form.appendChild(error);
+    form.appendChild(submit);
+    wrapper.appendChild(title);
+    wrapper.appendChild(form);
+    return wrapper;
+}
+// Admin Page
+function adminPage() {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (!isAdmin) {
+            window.history.replaceState({}, "", "#/login");
+            return loginPage();
+        }
+        yield loadBlogEntries();
+        const wrapper = document.createElement("div");
+        wrapper.className = "admin-wrapper";
+        // Header row — title + logout
+        const header = document.createElement("div");
+        header.className = "admin-header";
+        const title = document.createElement("h2");
+        title.className = "page-title";
+        title.innerText = "Admin";
+        const logout = document.createElement("button");
+        logout.className = "admin-logout";
+        logout.innerText = "logout";
+        logout.addEventListener("click", () => {
+            setAdmin(false);
+            window.history.pushState({}, "", "#/");
+            renderPage();
+        });
+        header.appendChild(title);
+        header.appendChild(logout);
+        // Gallery entries list
+        const entriesTitle = document.createElement("h3");
+        entriesTitle.className = "about-title";
+        entriesTitle.innerText = "Gallery Entries";
+        const entryList = document.createElement("div");
+        entryList.className = "admin-entry-list";
+        const sorted = [...blogEntries].sort((a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime());
+        sorted.forEach((entry) => {
+            const row = document.createElement("div");
+            row.className = "admin-entry-row";
+            const thumb = document.createElement("img");
+            thumb.src = `assets/blogs/${entry.id}/${entry.imageFilenames[0]}`;
+            thumb.className = "admin-entry-thumb";
+            thumb.alt = entry.blurb;
+            const info = document.createElement("div");
+            info.className = "admin-entry-info";
+            const blurb = document.createElement("span");
+            blurb.className = "admin-entry-blurb";
+            blurb.innerText = entry.blurb;
+            const meta = document.createElement("span");
+            meta.className = "admin-entry-meta";
+            meta.innerText = `${entry.date} · ${entry.imageFilenames.length} image${entry.imageFilenames.length !== 1 ? "s" : ""}`;
+            const desc = document.createElement("span");
+            desc.className = "admin-entry-desc";
+            desc.innerText = entry.overallDescription;
+            info.appendChild(blurb);
+            info.appendChild(meta);
+            info.appendChild(desc);
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "admin-delete-btn";
+            deleteBtn.innerText = "delete";
+            row.appendChild(thumb);
+            row.appendChild(info);
+            row.appendChild(deleteBtn);
+            entryList.appendChild(row);
+        });
+        // ── Divider ───────────────────────────────────────────────
+        const divider = document.createElement("div");
+        divider.className = "admin-divider";
+        // ── New Entry Form ────────────────────────────────────────
+        const formTitle = document.createElement("h3");
+        formTitle.className = "about-title";
+        formTitle.innerText = "New Entry";
+        const form = document.createElement("div");
+        form.className = "admin-form";
+        // 1. Main title (blurb)
+        const blurbLabel = document.createElement("label");
+        blurbLabel.className = "admin-label";
+        blurbLabel.innerText = "title";
+        const blurbInput = document.createElement("input");
+        blurbInput.type = "text";
+        blurbInput.className = "admin-input";
+        blurbInput.placeholder = "e.g. Knife Flashes";
+        // 2. Subtitle (overallDescription)
+        const subtitleLabel = document.createElement("label");
+        subtitleLabel.className = "admin-label";
+        subtitleLabel.innerText = "subtitle";
+        const subtitleInput = document.createElement("input");
+        subtitleInput.type = "text";
+        subtitleInput.className = "admin-input";
+        subtitleInput.placeholder = "e.g. Experimenting wrapping objects around one another";
+        // 3. Images
+        const imagesLabel = document.createElement("label");
+        imagesLabel.className = "admin-label";
+        imagesLabel.innerText = "images";
+        const imageInput = document.createElement("input");
+        imageInput.type = "file";
+        imageInput.className = "admin-file-input";
+        imageInput.accept = "image/*";
+        imageInput.multiple = true;
+        // Image preview strip
+        const previewStrip = document.createElement("div");
+        previewStrip.className = "admin-preview-strip";
+        // 4. Caption fields — built dynamically as images are chosen
+        const captionsLabel = document.createElement("label");
+        captionsLabel.className = "admin-label";
+        captionsLabel.innerText = "captions";
+        captionsLabel.style.display = "none";
+        const captionList = document.createElement("div");
+        captionList.className = "admin-caption-list";
+        imageInput.addEventListener("change", () => {
+            var _a;
+            const files = Array.from((_a = imageInput.files) !== null && _a !== void 0 ? _a : []);
+            // Rebuild preview strip
+            previewStrip.innerHTML = "";
+            files.forEach((file) => {
+                const url = URL.createObjectURL(file);
+                const img = document.createElement("img");
+                img.src = url;
+                img.className = "admin-preview-thumb";
+                img.alt = file.name;
+                previewStrip.appendChild(img);
+            });
+            // Rebuild caption inputs — one per image
+            captionList.innerHTML = "";
+            if (files.length > 0) {
+                captionsLabel.style.display = "block";
+                files.forEach((file, index) => {
+                    const row = document.createElement("div");
+                    row.className = "admin-caption-row";
+                    const num = document.createElement("span");
+                    num.className = "admin-caption-num";
+                    num.innerText = `${index + 1}`;
+                    const filename = document.createElement("span");
+                    filename.className = "admin-caption-filename";
+                    filename.innerText = file.name;
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "admin-input admin-caption-input";
+                    input.placeholder = `caption for image ${index + 1}`;
+                    input.dataset["index"] = String(index);
+                    row.appendChild(num);
+                    row.appendChild(filename);
+                    row.appendChild(input);
+                    captionList.appendChild(row);
+                });
+            }
+            else {
+                captionsLabel.style.display = "none";
+            }
+        });
+        // Submit button
+        const submitBtn = document.createElement("button");
+        submitBtn.className = "admin-submit-btn";
+        submitBtn.innerText = "add entry";
+        form.appendChild(blurbLabel);
+        form.appendChild(blurbInput);
+        form.appendChild(subtitleLabel);
+        form.appendChild(subtitleInput);
+        form.appendChild(imagesLabel);
+        form.appendChild(imageInput);
+        form.appendChild(previewStrip);
+        form.appendChild(captionsLabel);
+        form.appendChild(captionList);
+        form.appendChild(submitBtn);
+        wrapper.appendChild(header);
+        wrapper.appendChild(entriesTitle);
+        wrapper.appendChild(entryList);
+        wrapper.appendChild(divider);
+        wrapper.appendChild(formTitle);
+        wrapper.appendChild(form);
+        return wrapper;
+    });
+}
 // Router - Switches between pages, sharing title and navbar
 function router(path) {
     return __awaiter(this, void 0, void 0, function* () {
@@ -435,9 +669,13 @@ function router(path) {
             case "/":
                 return yield homePage();
             case "/gallery":
-                return galleryPage();
+                return yield galleryPage();
             case "/aftercare":
                 return aftercarePage();
+            case "/login":
+                return loginPage();
+            case "/admin":
+                return yield adminPage();
             default:
                 const div = document.createElement("div");
                 div.innerText = "404 Not Found";

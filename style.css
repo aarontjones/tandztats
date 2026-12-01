@@ -690,6 +690,315 @@ body {
     height: 20px;
 }
 
+/* Login */
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 80px 20px;
+    width: 100%;
+}
+
+.login-title {
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 36px;
+    letter-spacing: 20px;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid black;
+    border-radius: 6px;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input:focus {
+    border-color: black;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.login-input::placeholder {
+    letter-spacing: 4px;
+    opacity: 0.4;
+    font-size: 0.75rem;
+}
+
+.login-error {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    text-transform: lowercase;
+}
+
+.login-submit {
+    margin-top: 4px;
+    padding: 8px 32px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 1rem;
+    letter-spacing: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.login-submit:hover {
+    opacity: 0.75;
+}
+
+/* Admin Page */
+.admin-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 60px 20px;
+    width: 100%;
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.admin-logout {
+    padding: 8px 28px;
+    background: transparent;
+    color: black;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 1rem;
+    letter-spacing: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-logout:hover {
+    background: black;
+    color: white;
+}
+
+.admin-entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.admin-entry-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    background: #fafafa;
+    transition: border-color 0.2s ease;
+}
+
+.admin-entry-row:hover {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+.admin-entry-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.admin-entry-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0; /* prevents text overflow breaking layout */
+}
+
+.admin-entry-blurb {
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 1rem;
+}
+
+.admin-entry-meta {
+    font-size: 0.72rem;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.admin-entry-desc {
+    font-size: 0.78rem;
+    color: #444;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-delete-btn {
+    padding: 6px 16px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+.admin-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, black, transparent);
+    margin: 8px 0;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 560px;
+}
+
+.admin-label {
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.admin-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-input:focus {
+    border-color: black;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.admin-input::placeholder {
+    opacity: 0.35;
+    font-size: 0.8rem;
+}
+
+.admin-file-input {
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.admin-preview-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.admin-preview-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.admin-caption-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.admin-caption-row {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: center;
+}
+
+.admin-caption-num {
+    grid-row: 1 / 3;
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 1.1rem;
+    opacity: 0.4;
+    text-align: center;
+}
+
+.admin-caption-filename {
+    font-size: 0.7rem;
+    opacity: 0.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-caption-input {
+    /* inherits .admin-input styles */
+}
+
+.admin-submit-btn {
+    margin-top: 16px;
+    padding: 10px 0;
+    width: 100%;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Grenze Gotisch', cursive;
+    font-size: 1rem;
+    letter-spacing: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.admin-submit-btn:hover {
+    opacity: 0.75;
+}
+
 /* Printing stuff - shortens page*/
 @media print {
     body * {
@@ -939,6 +1248,15 @@ body {
 
     .gallery-scroll::-webkit-scrollbar {
         display: none;
+    }
+
+    .admin-entry-desc {
+        display: none; /* too cramped on mobile, blurb + meta is enough */
+    }
+
+    .admin-entry-thumb {
+        width: 56px;
+        height: 56px;
     }
 
 }

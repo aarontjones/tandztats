@@ -1,0 +1,1 @@
+window.__ADMIN_PASSWORD__ = "12345"
