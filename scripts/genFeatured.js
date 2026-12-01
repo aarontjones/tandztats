@@ -13,7 +13,7 @@ function run() {
     const allImages = fs.readdirSync(FEATURED_DIR)
         .filter(f => f.toLowerCase().endsWith(".jpg"))
 
-    if (allImages.length < 3) {
+    if (allImages.length < 5) {
         console.error("Need at least 3 jpg images to run")
         process.exit(1)
     }
@@ -25,7 +25,7 @@ function run() {
     }
 
     // Take first 3
-    const selected = allImages.slice(0, 3).map(f => `./assets/images/featured/${f}`)
+    const selected = allImages.slice(0, 5).map(f => `./assets/images/featured/${f}`)
 
     fs.mkdirSync(path.join(__dirname, "../data"), { recursive: true })
 
