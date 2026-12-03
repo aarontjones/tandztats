@@ -278,6 +278,7 @@ body {
 
     font-family: 'Grenze Gotisch', cursive;
     font-size: 30px;
+    margin-top: 10px;
     margin-bottom: 10px;
     letter-spacing: 10px;
     text-align: center;
@@ -302,7 +303,8 @@ body {
     flex-direction: row;
     gap: 20px;
     width: 75%;
-    margin-bottom: 35px;
+    margin-top: 25px;
+    margin-bottom: 25px;
 }
 
 .booking-box {
