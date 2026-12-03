@@ -7,6 +7,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+// Imports for text
+import { preamble, general, secondSkin, nonSecondSkin } from "./content/aftercare.js";
 const app = document.getElementById("app"); // Start app
 if (!app)
     throw new Error("App container not found");
@@ -63,7 +65,7 @@ function createNavItem(text, href) {
 }
 // Swipe Function
 function initSwipe() {
-    const pages = ["#/", "#/gallery", "#/aftercare"];
+    const pages = ["#/", "#/booking", "#/gallery", "#/aftercare"];
     let touchStartX = 0;
     let touchStartY = 0;
     document.addEventListener("touchstart", (e) => {
@@ -103,11 +105,22 @@ function initSwipe() {
 }
 // Create Nav items
 const homeItem = createNavItem("Home", "#/");
+const bookingItem = createNavItem("Booking", "#/booking");
 const galleryItem = createNavItem("Gallery", "#/gallery");
 const aftercareItem = createNavItem("Aftercare", "#/aftercare");
 // Content Container - container for all different pages
 const contentContainer = document.createElement("div");
 contentContainer.className = "content-container";
+// Creating text boxes
+function createTextBox(body) {
+    const box = document.createElement("div");
+    box.className = "text-box";
+    const boxText = document.createElement("div");
+    boxText.className = "text-box-text";
+    boxText.innerHTML = body;
+    box.appendChild(boxText);
+    return box;
+}
 // Page Functions
 // Home (default)
 function homePage() {
@@ -200,19 +213,16 @@ function homePage() {
         // Main container (holds text + image)
         const homeContainer = document.createElement("div");
         homeContainer.className = "home-container";
-        // Left Side - About text
-        const aboutContainer = document.createElement("div");
-        aboutContainer.className = "about-container";
-        const aboutText = document.createElement("p");
-        aboutText.className = "about-text";
-        aboutText.innerText = `
-    Bristol and Exeter based tattoo artist, I have currently been tattooing for a year and a half.
-    
-    Pencil and pen-drawn flash, with new designs coming out constantly and lots to choose from already. Customs are also very welcome. Message me on Instagram by clicking on the Instagram icon below.
-    
-    I specialise in single-needle tattoos with either a 3rl or a 1rl, all is done with black ink. My designs tend to be realism/ micro-realism. However, I also do small stick and poke designs, All of which can be seen in both the featured work and the gallery section of this website.
-    `;
-        aboutContainer.appendChild(aboutText);
+        const aboutBox = createTextBox(`
+        <p>I’m a Bristol and Exeter-based tattoo artist working out of Otherworld Tattoos.</p>
+        <br>
+        <p>I specialise in single-needle tattoos, using either a 1Rl or 3RL depending on the design and the effect I want to achieve. I also offer stick-and-poke tattoos for selected designs. You can find examples of my work on my Instagram page, as well as in the featured work and gallery sections of this website.</p>
+        <br>
+        <p>My flash designs are hand-drawn using pencil and pen, with new designs being produced monthly. I also welcome custom requests, working with you to develop a design that aligns with your idea while also staying true to my style.</p>
+        <br>
+        <p>For enquiries, flash designs or customs, feel free to get in touch by clicking the Instagram icon below and sending me a message, as that is the only method of Booking.</p>
+
+        `);
         // Right Side - Image
         const imageContainer = document.createElement("div");
         imageContainer.className = "image-container";
@@ -221,7 +231,7 @@ function homePage() {
         portrait.className = "portrait-image";
         imageContainer.appendChild(portrait);
         // Append both sides into container
-        homeContainer.appendChild(aboutContainer);
+        homeContainer.appendChild(aboutBox);
         homeContainer.appendChild(imageContainer);
         // Name BELOW the container
         const nameCaption = document.createElement("p");
@@ -229,29 +239,67 @@ function homePage() {
         nameCaption.innerText = "Harry Tandy";
         // Add Name below portrait
         imageContainer.appendChild(nameCaption);
-        // Short Booking Section
-        const bookingTitle = document.createElement("h2");
-        bookingTitle.className = "about-title";
-        bookingTitle.innerText = "Booking";
-        const bookingSection = document.createElement("div");
-        bookingSection.className = "short-booking-container";
-        const bookingInfo = document.createElement("p");
-        bookingInfo.className = "booking-text";
-        bookingInfo.innerText = `
-    To enquire about booking and pricing for tattoos, Hand sized ones are around X, and Y sized ones are around Z. Feel free to message about tattoos directly, by direct messaging me on Instagram (link below).
-
-    As for booking, you will still need to message me directly on Instagram.
-    `;
-        bookingSection.appendChild(bookingInfo);
         // Assemble wrapper
         homeWrapper.appendChild(aboutTitle);
         homeWrapper.appendChild(homeContainer);
         homeWrapper.appendChild(homeTitle);
         homeWrapper.appendChild(galleryWrapper);
-        homeWrapper.appendChild(bookingTitle);
-        homeWrapper.appendChild(bookingSection);
         return homeWrapper;
     });
+}
+// Booking
+function createBookingBox(heading, body) {
+    const box = document.createElement("div");
+    box.className = "booking-box";
+    const boxTitle = document.createElement("h3");
+    boxTitle.className = "booking-box-title";
+    boxTitle.innerText = heading;
+    const boxText = document.createElement("p");
+    boxText.className = "booking-text";
+    boxText.innerHTML = body;
+    box.appendChild(boxTitle);
+    box.appendChild(boxText);
+    return box;
+}
+function bookingPage() {
+    const bookingWrapper = document.createElement("div");
+    bookingWrapper.className = "home-wrapper";
+    // Page title
+    const bookingPageTitle = document.createElement("h2");
+    bookingPageTitle.className = "page-title";
+    bookingPageTitle.innerText = "Booking";
+    // Booking Boxes
+    const bookingBoxes = document.createElement("div");
+    bookingBoxes.className = "booking-boxes";
+    const flashBox = createBookingBox("Flash Designs", `
+        <p>To enquire about pricing for a flash design, please message me on Instagram with your preferred design, along with the approximate size and placement. My hourly rate is £80, with the final price depending on the piece.</p>
+        `);
+    const customsBox = createBookingBox("Custom Designs", `
+        <p>Custom requests are welcome! To help me develop your idea, please include a description of what you have in mind, the approximate size and placement, and photo references you feel may be helpful. Custom tattoos are priced on the same basis as flash designs, at an  hourly rate of £80. There is no additional fee for sketching out your idea.</p>
+        `);
+    bookingBoxes.appendChild(flashBox);
+    bookingBoxes.appendChild(customsBox);
+    // Deposits and Session Pricing
+    const pricingTitle = document.createElement("h2");
+    pricingTitle.className = "about-title";
+    pricingTitle.innerText = "Deposits and Session Pricing";
+    const pricingBox = createTextBox(`
+        <p>A £20 deposit is required to secure your booking.</p>
+        <br>
+        <p>For larger pieces or multiple tattoos, longer sessions may be more suitable. As a guide:</p>
+        <br>
+        <p><b>Half-day session</b> - approximately £240: Ideal for multiple flash designs, or pieces that sit on the bigger side.</p>
+        <br>
+        <p><b>Full-day session</b> - approximately £350: Suitable for larger-scale work, such as back piecs or other more expensive designs.</p>
+        <br>
+        <p>If you have further questions or wish to book in, please get in touch with me through Instagram.</p>
+    
+        `);
+    bookingWrapper.appendChild(bookingPageTitle);
+    bookingWrapper.appendChild(bookingBoxes);
+    bookingWrapper.appendChild(pricingTitle);
+    bookingWrapper.appendChild(pricingBox);
+    return bookingWrapper;
 }
 let blogEntries = [];
 function loadBlogEntries() {
@@ -349,48 +397,23 @@ function aftercarePage() {
     const aftercareTitle = document.createElement("h2");
     aftercareTitle.className = "page-title";
     aftercareTitle.innerText = "Aftercare";
-    // Aftercare Information
-    const parasOneTitle = document.createElement("h2");
-    parasOneTitle.className = "aftercare-separate";
-    parasOneTitle.innerText = "No Second Skin? No Problem";
-    const parasOne = document.createElement("p");
-    parasOne.className = "aftercare-para";
-    parasOne.innerText = `
-    If you are allergic to adhesives, then Second Skin will not be used.
-
-    If Second Skin is not used, the process of healing the tattoo is as follows: The tattoo will be wrapped in cling film with some medical tape to hold it in place post-tattoo. Leave the tattoo under the cling film for about 2-3 hours, then wash the tattoo in warm water and use non-scented soap to properly clean it.
-   
-    Over the course of the next few days, the tattoo will begin to flake, scab, itch and peel. It is best not to pull or itch any of these flaky bits of the tattoo, as this will adversely affect how the tattoo heals. Be especially careful when rubbing the tattoo with a towel or loofah, instead dab it with a paper towel when out of the shower. Avoid submerging it in water for 2 to 4 weeks. Especially avoid salt water and water with chlorine in it, as this will hinder the healing process.
-    
-    Lying on a new tattoo can be involuntary, but it is best to avoid pressure on new tattoos so that they may heal more quickly. If the tattoo feels particularly raw, I have always found wrapping it in a layer of clingfilm before bed helps with it rubbing on blankets and sheets. It is also annoying to wash out of clean bed sheets!
-    
-    It is best to also follow the same 4-week rule of thumb for keeping tattoos out of the sun, which can occasionally be a monumental task. Ensure that you stay on top of suncream in very sunny conditions, as this will protect the new tattoo.
-
-    For the first week of having the tattoo, you should be moisturising it in the morning and the evening. There is a range of products that can be used. I personally find Palmer's Cocoa Butter is the best for me. 
-    
-    There are also products such as Bepanthen and hustle butter that achieve the same goal.
-    `;
-    // Second paragraph
-    const parasTwoTitle = document.createElement("h2");
-    parasTwoTitle.className = "aftercare-separate";
-    parasTwoTitle.innerText = "Second skin for the win";
-    const parasTwo = document.createElement("p");
-    parasTwo.className = "aftercare-para";
-    parasTwo.innerText = `
-    If second skin is applied, the process is, for the most part, very similar. Second Skin can stay on for 2 to 3 days. Another bit of Second Skin will be given for the tattoo if the previous Second Skin has peeled off the main body of the tattoo. It is also important to monitor air or water bubbles under the Second Skin. Water in the form of sweat, being pressed against the tattoo for a long period of time, can result in infection or poor healing. Therefore, it is important to watch for this and change the layer within the 2 to 3 day period.
-    
-    Second Skin allows you to go about everyday activities; you can shower relatively normally, and it is protected against slight rubbing. However, it is best to keep a level of safety regarding the new tattoo.
-    
-    To peel the Second Skin of, run it under warm water and peel slowly. Stretch the adhesive parallel to the skin; this way it will be considerably more painless than tearing it off while dry. While in the shower, you should wash the tattoo gently with unscented soap. Then begin the week-long moisturising process, morning and evening, with any of the products detailed above.
-    
-    Be additionally aware of the dangers detailed above. Submerging the new tattoo in water, patting it dry when out of the shower, avoiding putting pressure on the tattoo and keeping it out of the sun.
-    
-    This is understandably a lot of information. However, following these steps should hopefully lead to the best result for your new tattoo!
-    `;
+    // Aftercare Text Section
+    // Preamble
+    const preambleBox = createTextBox(preamble);
+    // General
+    const generalTitle = document.createElement("h2");
+    generalTitle.className = "about-title";
+    generalTitle.innerText = "General Tattoo Healing Rules";
+    const generalBox = createTextBox(general);
+    // Second Skin and Non-second Skin section
+    const skinBoxes = document.createElement("div");
+    skinBoxes.className = "booking-boxes";
+    skinBoxes.appendChild(createBookingBox("Second Skin", secondSkin));
+    skinBoxes.appendChild(createBookingBox("No Second Skin", nonSecondSkin));
     // Links to amazon page
     const productsTitle = document.createElement("h2");
     productsTitle.className = "aftercare-products-title";
-    productsTitle.innerText = "Recommended Products";
+    productsTitle.innerText = "Recommended Products for healing";
     const productsRow = document.createElement("div");
     productsRow.className = "aftercare-products";
     const products = [
@@ -412,19 +435,6 @@ function aftercarePage() {
         link.appendChild(text);
         productsRow.appendChild(link);
     });
-    // Aftercare Columns
-    const aftercareCols = document.createElement("div");
-    aftercareCols.className = "aftercare-cols";
-    const colOne = document.createElement("div");
-    colOne.className = "aftercare-col";
-    const colTwo = document.createElement("div");
-    colTwo.className = "aftercare-col";
-    colOne.appendChild(parasOneTitle);
-    colOne.appendChild(parasOne);
-    colTwo.appendChild(parasTwoTitle);
-    colTwo.appendChild(parasTwo);
-    aftercareCols.appendChild(colOne);
-    aftercareCols.appendChild(colTwo);
     // Printing Page
     const printPage = document.createElement("a");
     printPage.href = "#";
@@ -439,7 +449,10 @@ function aftercarePage() {
         window.print();
     });
     aftercareContainer.appendChild(aftercareTitle);
-    aftercareContainer.appendChild(aftercareCols);
+    aftercareContainer.appendChild(preambleBox);
+    aftercareContainer.appendChild(generalTitle);
+    aftercareContainer.appendChild(generalBox);
+    aftercareContainer.appendChild(skinBoxes);
     aftercareContainer.appendChild(productsTitle);
     aftercareContainer.appendChild(productsRow);
     aftercareContainer.appendChild(printPage); // Print Symbol
@@ -668,6 +681,8 @@ function router(path) {
         switch (path) {
             case "/":
                 return yield homePage();
+            case "/booking":
+                return bookingPage();
             case "/gallery":
                 return yield galleryPage();
             case "/aftercare":
@@ -819,6 +834,7 @@ footer.className = "footer";
 footer.innerText = "© Intellectual property of Harry Tandy";
 // Appending items to navbar
 navbar.appendChild(homeItem);
+navbar.appendChild(bookingItem);
 navbar.appendChild(galleryItem);
 navbar.appendChild(aftercareItem);
 // Navbarcontainer appending navbar
@@ -843,5 +859,4 @@ app.appendChild(container);
 window.addEventListener("popstate", renderPage);
 initSwipe(); // Initial Swipe Function
 renderPage(); // Initial render of page
-export {};
 //# sourceMappingURL=main.js.map
