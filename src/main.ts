@@ -143,29 +143,23 @@ function createTextBox(body: string): HTMLElement {
     return box
 }
 
-
-// Page Functions
-// Home (default)
-async function homePage(): Promise<HTMLElement> {
-    // 3 randomly selected IG images
+// Creating carousels for home page
+async function createCarousel(jsonPath: string): Promise<HTMLElement> {
     const galleryWrapper = document.createElement("div")
     galleryWrapper.className = "carousel-wrapper"
 
-    // Home Title
-    const homeTitle = document.createElement("h2")
-    homeTitle.className = "about-title"
-    homeTitle.innerText = "Featured Work"
-
-    // Temporary image list
     let images: string[] = []
     try {
-        const res = await fetch("./data/featured.json")
+        const res = await fetch(jsonPath)
         const data = await res.json()
         images = data.images
     } catch {
-        console.error("Could not load featured.json")
+        console.error(`Could not load ${jsonPath}`)
     }
- 
+
+    // Nothing to show, so skip building the carousel
+    if (images.length === 0) return galleryWrapper
+
     // main image
     const mainImage = document.createElement("img")
     mainImage.className = "carousel-main"
@@ -181,7 +175,7 @@ async function homePage(): Promise<HTMLElement> {
 
     function showImage(index: number) {
         // Removing 'selected' from all thumbnails
-        const thumbnails = thumbnailContainer.querySelectorAll<HTMLImageElement>(".carousel-thumb");
+        const thumbnails = thumbnailContainer.querySelectorAll<HTMLImageElement>(".carousel-thumb")
         thumbnails.forEach((thumb) => thumb.classList.remove("selected"))
 
         // Adding 'selected' class to current thumbnail
@@ -195,18 +189,24 @@ async function homePage(): Promise<HTMLElement> {
         }, 250) // Transition Duration
     }
 
-    // Staring autoscroll for every 7 seconds
+    // Starting autoscroll for every 7 seconds
     function startAutoScroll() {
+        clearInterval(autoScroll) // never stack intervals
         autoScroll = setInterval(() => {
-            const nextIndex = (currentIndex + 1) % images.length;
-            showImage(nextIndex);
-        }, 7000); // Every 7 seconds, it scrolls
+            // Stop if the page has been navigated away from
+            if (!galleryWrapper.isConnected) {
+                clearInterval(autoScroll)
+                return
+            }
+            const nextIndex = (currentIndex + 1) % images.length
+            showImage(nextIndex)
+        }, 7000)
     }
 
-    // Reseting auto scroll whenever clicking on thumbnail
+    // Resetting auto scroll whenever clicking on thumbnail
     function resetAutoScroll() {
-        clearInterval(autoScroll);
-        startAutoScroll();
+        clearInterval(autoScroll)
+        startAutoScroll()
     }
 
     // Creating thumbnails
@@ -226,7 +226,11 @@ async function homePage(): Promise<HTMLElement> {
     // Initial thumbnail border
     thumbnailContainer.querySelector(".carousel-thumb")?.classList.add("selected")
 
-    galleryWrapper.appendChild(mainImage)
+    const stage = document.createElement("div")
+    stage.className = "carousel-stage"
+    stage.appendChild(mainImage)
+
+    galleryWrapper.appendChild(stage)
     galleryWrapper.appendChild(thumbnailContainer)
 
     // Pausing and resuming on mouse hover and exit
@@ -240,6 +244,42 @@ async function homePage(): Promise<HTMLElement> {
 
     // Starting Initial Auto-scroll
     startAutoScroll()
+
+    return galleryWrapper
+}
+ 
+// Page Functions
+// Home (default)
+async function homePage(): Promise<HTMLElement> {
+    // Featured Title
+    const homeTitle = document.createElement("h2")
+    homeTitle.className = "about-title"
+    homeTitle.innerText = "Featured Work"
+
+    const featuredCarousel = await createCarousel("./data/featured.json")
+
+    // Healed Work
+    const healedTitle = document.createElement("h2")
+    healedTitle.className = "about-title"
+    healedTitle.innerText = "Healed Work"
+
+    const healedCarousel = await createCarousel("./data/featuredAftercare.json")
+
+    // Columns
+    const featuredColumn = document.createElement("div")
+    featuredColumn.className = "carousel-column"
+    featuredColumn.appendChild(homeTitle)
+    featuredColumn.appendChild(featuredCarousel)
+
+    const healedColumn = document.createElement("div")
+    healedColumn.className = "carousel-column"
+    healedColumn.appendChild(healedTitle)
+    healedColumn.appendChild(healedCarousel)
+
+    const carouselRow = document.createElement("div")
+    carouselRow.className = "carousel-row"
+    carouselRow.appendChild(featuredColumn)
+    carouselRow.appendChild(healedColumn)
 
     // Homewrapper
     const homeWrapper = document.createElement("div")
@@ -293,8 +333,8 @@ async function homePage(): Promise<HTMLElement> {
     // Assemble wrapper
     homeWrapper.appendChild(aboutTitle)
     homeWrapper.appendChild(homeContainer)
-    homeWrapper.appendChild(homeTitle)
-    homeWrapper.appendChild(galleryWrapper)
+    homeWrapper.appendChild(carouselRow)
+
 
     return homeWrapper
 }

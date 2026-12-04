@@ -190,17 +190,63 @@ body {
 }
 
 .carousel-main {
-    height: 50%;
-    max-height: 600px;
-    max-width: 80%; /* stops some photos from going to edge in phone mode. */
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     border-radius: 12px;
     border: 1px solid rgba(0, 0, 0, 0.2);
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    margin-bottom: 15px;
     /* Transition fade */
     transition: opacity 0.7s ease-in-out;
     opacity: 1;
+}
+
+.carousel-stage {
+    width: 80%; /* stops some photos from going to edge in phone mode. */
+    height: 520px;
+    display: flex;
+    align-items: center;    /* images sit on the bottom edge */
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.carousel-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+}
+
+.carousel-column {
+    flex: 1;
+    min-width: 0; /* lets columns shrink instead of overflowing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Titles are narrower in a half-width column */
+.carousel-column .about-title {
+    width: 100%;
+    letter-spacing: 6px;
+}
+
+/* Thumbnails shrink to fit the narrower column instead of overflowing */
+.carousel-column .carousel-thumbnails {
+    width: 100%;
+}
+
+.carousel-column .carousel-thumb {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 125px;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
 }
 
 .carousel-main:hover {
@@ -1114,14 +1160,41 @@ body {
     }
 
     .content-container {
-        position: absolute;
-        top: 0;
-        left: 0;
+        position: static;
         width: 100%;
-        height: 100%;
+        height: auto;
+        overflow: visible;
         border: none;
+        border-radius: 0;
+        background: none;
         box-shadow: none;
-        padding: 20px;
+        padding: 0 20px;
+    }
+
+    /* Flex containers can ignore page breaks, so use normal block layout when printing */
+    .content-container,
+    .booking-container {
+        display: block;
+    }
+
+    /* Page 1: title + preamble. Page 2: general rules (starts at its heading) */
+    .booking-container .about-title {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    /* Page 3: second skin. Page 4: no second skin */
+    .booking-container .booking-boxes {
+        display: block;
+        width: 100%;
+        margin: 0;
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .booking-container .booking-box + .booking-box {
+        break-before: page;
+        page-break-before: always;
     }
 
     /* Addings lines in print */
@@ -1236,6 +1309,16 @@ body {
 
     .carousel-main {
         max-height: 400px;
+    }
+
+    .carousel-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .carousel-column {
+        width: 100%;
     }
 
     .aftercare-cols {

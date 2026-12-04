@@ -121,28 +121,24 @@ function createTextBox(body) {
     box.appendChild(boxText);
     return box;
 }
-// Page Functions
-// Home (default)
-function homePage() {
+// Creating carousels for home page
+function createCarousel(jsonPath) {
     return __awaiter(this, void 0, void 0, function* () {
         var _a;
-        // 3 randomly selected IG images
         const galleryWrapper = document.createElement("div");
         galleryWrapper.className = "carousel-wrapper";
-        // Home Title
-        const homeTitle = document.createElement("h2");
-        homeTitle.className = "about-title";
-        homeTitle.innerText = "Featured Work";
-        // Temporary image list
         let images = [];
         try {
-            const res = yield fetch("./data/featured.json");
+            const res = yield fetch(jsonPath);
             const data = yield res.json();
             images = data.images;
         }
         catch (_b) {
-            console.error("Could not load featured.json");
+            console.error(`Could not load ${jsonPath}`);
         }
+        // Nothing to show, so skip building the carousel
+        if (images.length === 0)
+            return galleryWrapper;
         // main image
         const mainImage = document.createElement("img");
         mainImage.className = "carousel-main";
@@ -167,14 +163,20 @@ function homePage() {
                 currentIndex = index;
             }, 250); // Transition Duration
         }
-        // Staring autoscroll for every 7 seconds
+        // Starting autoscroll for every 7 seconds
         function startAutoScroll() {
+            clearInterval(autoScroll); // never stack intervals
             autoScroll = setInterval(() => {
+                // Stop if the page has been navigated away from
+                if (!galleryWrapper.isConnected) {
+                    clearInterval(autoScroll);
+                    return;
+                }
                 const nextIndex = (currentIndex + 1) % images.length;
                 showImage(nextIndex);
-            }, 7000); // Every 7 seconds, it scrolls
+            }, 7000);
         }
-        // Reseting auto scroll whenever clicking on thumbnail
+        // Resetting auto scroll whenever clicking on thumbnail
         function resetAutoScroll() {
             clearInterval(autoScroll);
             startAutoScroll();
@@ -192,7 +194,10 @@ function homePage() {
         });
         // Initial thumbnail border
         (_a = thumbnailContainer.querySelector(".carousel-thumb")) === null || _a === void 0 ? void 0 : _a.classList.add("selected");
-        galleryWrapper.appendChild(mainImage);
+        const stage = document.createElement("div");
+        stage.className = "carousel-stage";
+        stage.appendChild(mainImage);
+        galleryWrapper.appendChild(stage);
         galleryWrapper.appendChild(thumbnailContainer);
         // Pausing and resuming on mouse hover and exit
         mainImage.addEventListener("mouseenter", () => {
@@ -203,6 +208,36 @@ function homePage() {
         });
         // Starting Initial Auto-scroll
         startAutoScroll();
+        return galleryWrapper;
+    });
+}
+// Page Functions
+// Home (default)
+function homePage() {
+    return __awaiter(this, void 0, void 0, function* () {
+        // Featured Title
+        const homeTitle = document.createElement("h2");
+        homeTitle.className = "about-title";
+        homeTitle.innerText = "Featured Work";
+        const featuredCarousel = yield createCarousel("./data/featured.json");
+        // Healed Work
+        const healedTitle = document.createElement("h2");
+        healedTitle.className = "about-title";
+        healedTitle.innerText = "Healed Work";
+        const healedCarousel = yield createCarousel("./data/featuredAftercare.json");
+        // Columns
+        const featuredColumn = document.createElement("div");
+        featuredColumn.className = "carousel-column";
+        featuredColumn.appendChild(homeTitle);
+        featuredColumn.appendChild(featuredCarousel);
+        const healedColumn = document.createElement("div");
+        healedColumn.className = "carousel-column";
+        healedColumn.appendChild(healedTitle);
+        healedColumn.appendChild(healedCarousel);
+        const carouselRow = document.createElement("div");
+        carouselRow.className = "carousel-row";
+        carouselRow.appendChild(featuredColumn);
+        carouselRow.appendChild(healedColumn);
         // Homewrapper
         const homeWrapper = document.createElement("div");
         homeWrapper.className = "home-wrapper";
@@ -242,8 +277,7 @@ function homePage() {
         // Assemble wrapper
         homeWrapper.appendChild(aboutTitle);
         homeWrapper.appendChild(homeContainer);
-        homeWrapper.appendChild(homeTitle);
-        homeWrapper.appendChild(galleryWrapper);
+        homeWrapper.appendChild(carouselRow);
         return homeWrapper;
     });
 }
