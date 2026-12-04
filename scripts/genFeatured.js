@@ -14,7 +14,7 @@ function run() {
         .filter(f => f.toLowerCase().endsWith(".jpg"))
 
     if (allImages.length < 5) {
-        console.error("Need at least 3 jpg images to run")
+        console.error("Need at least 5 jpg images to run")
         process.exit(1)
     }
 

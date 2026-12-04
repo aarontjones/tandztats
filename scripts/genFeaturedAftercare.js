@@ -1,5 +1,4 @@
 // This file will generate new featured images from the existing gallery.js every 3 days - no api needed here
-// Same as genFeatured but takes 3 aftercare photos instead of 5.
 const fs = require("fs")
 const path = require("path")
 
@@ -13,8 +12,8 @@ function run() {
     const allImages = fs.readdirSync(FEATURED_DIR)
         .filter(f => f.toLowerCase().endsWith(".jpg"))
 
-    if (allImages.length < 3) {
-        console.error("Need at least 3 jpg images to run")
+    if (allImages.length < 5) {
+        console.error("Need at least 5 jpg images to run")
         process.exit(1)
     }
 
@@ -24,8 +23,8 @@ function run() {
         [allImages[i], allImages[j]] = [allImages[j], allImages[i]]
     }
 
-    // Take first 3
-    const selected = allImages.slice(0, 3).map(f => `./assets/images/aftercare/${f}`)
+    // Take first 5
+    const selected = allImages.slice(0, 5).map(f => `./assets/images/aftercare/${f}`)
 
     fs.mkdirSync(path.join(__dirname, "../data"), { recursive: true })
 
