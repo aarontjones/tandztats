@@ -288,9 +288,9 @@ function bookingPage() {
         <br>
         <p>For larger pieces or multiple tattoos, longer sessions may be more suitable. As a guide:</p>
         <br>
-        <p><b>Half-day session</b> - approximately £240: Ideal for multiple flash designs, or pieces that sit on the bigger side.</p>
+        <p><b>Half-day session</b> - approximately £240: Ideal for multiple flash designs, or designs that may be slightly bigger.</p>
         <br>
-        <p><b>Full-day session</b> - approximately £350: Suitable for larger-scale work, such as back piecs or other more expensive designs.</p>
+        <p><b>Full-day session</b> - approximately £350: Suitable for larger-scale work, such as back piecs or other more expansive designs.</p>
         <br>
         <p>If you have further questions or wish to book in, please get in touch with me through Instagram.</p>
     
