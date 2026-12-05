@@ -400,8 +400,12 @@ body {
     font-size: 0.9rem;
 }
 
-.text-box-text p b {
-    font-size: 0.9rem;
+.text-box-text h2 {
+    font-family: 'Grenze Gotisch', cursive;
+    text-align: center;
+    width: 100%;
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .booking-box,
@@ -428,6 +432,13 @@ body {
     pointer-events: none;
 }
 
+.booking-box h2 {
+    font-family: 'Grenze Gotisch', cursive;
+    text-align: center;
+    width: 100%;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
 
 /* Portrait container */
 .image-container {
