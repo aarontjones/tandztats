@@ -119,9 +119,10 @@ body {
     
     border-radius: 25px;
     background-color: #fff;
+    
 
     padding: 40px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     overflow: hidden;
 }
 
@@ -133,6 +134,7 @@ body {
     border: 1px solid black;
     border-radius: 20px;
     pointer-events: none;
+    background-image: url(/assets/images/bgNoise.png);
 }
 
 /* Footer */
@@ -250,7 +252,7 @@ body {
 }
 
 .carousel-main:hover {
-    border: 1px solid rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.6);
 }
 
 .carousel-thumbnails {
@@ -276,6 +278,7 @@ body {
 .carousel-thumb.selected {
     opacity: 1;
     transition: border 0.7s ease-in-out, opacity 0.7s ease-in-out;
+    border: 1px solid rgba(0, 0, 0, 0.7);
 }
 
 .carousel-thumb:hover {
@@ -293,7 +296,7 @@ body {
 .home-container {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 40px;
     width: 75%;
     padding-bottom: 35px;
@@ -421,6 +424,7 @@ body {
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
+
 /* Inner thin line */
 .booking-box::before,
 .text-box::before {
@@ -454,13 +458,14 @@ body {
     max-width: 300px;
     border-radius: 500px; /* Circular */
     object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.5);
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
 
 .portrait-name {
     text-align: center;
     margin-top: 10px;
-    font-size: 34px;
+    font-size: 38px;
     letter-spacing: 6px;
     font-family: 'Grenze Gotisch', cursive;
 }
@@ -1360,7 +1365,7 @@ body {
     }
 
     .portrait-name {
-        font-size: 24px;
+        font-size: 32px;
     }
     
     .section-title {
